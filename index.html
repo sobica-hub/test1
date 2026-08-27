@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>株式会社イータブレット</title>
+<meta content="株式会社イータブレット" name="description"/>
+<style>
+:root{
+  --ink:#102d34;--navy:#0b3440;--green:#2b7869;--green2:#5f9686;--mint:#eaf4f0;
+  --paper:#fbfcfb;--line:#dbe5e2;--muted:#647477;--white:#fff;--max:1240px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:#1e2b2e;font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;line-height:1.8;letter-spacing:.02em} a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
+.wrap{width:min(var(--max),calc(100% - 64px));margin:auto}
+.header{height:82px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);display:flex;align-items:center;position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(11,52,64,.08)}
+.header-inner{width:min(1400px,calc(100% - 64px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:126px;height:auto}.nav{display:flex;align-items:center;gap:38px;font-size:14px;font-weight:600}.nav a{position:relative}.nav a:not(.contact-link)::after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:var(--green);transition:.3s}.nav a:hover::after{right:0}.contact-link{padding:28px 30px;background:var(--navy);color:#fff;margin-right:-24px}
+.hero{position:relative;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:auto -12% -38% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(43,120,105,.08),rgba(43,120,105,0) 70%);pointer-events:none}
+.hero-grid{min-height:650px;display:grid;grid-template-columns:.86fr 1.14fr;align-items:stretch;gap:72px;position:relative;z-index:2}
+.hero-copy{padding:104px 0 86px;display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--green);font-weight:700;margin-bottom:22px}.hero h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:500;font-size:clamp(38px,3.55vw,56px);line-height:1.42;letter-spacing:.025em;margin:0 0 28px;color:#12323a}.hero-text{font-size:15px;max-width:520px;margin:0 0 34px;color:#46575a}.hero-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap}.hero-actions .btn{min-width:180px}.hero-sub-link{display:inline-flex;align-items:center;gap:18px;font-size:13px;font-weight:700;color:var(--navy);padding:12px 0;border-bottom:1px solid #b8cbc5}.hero-sub-link::after{content:"→";font-size:17px;color:var(--green);font-weight:300}
+.hero-visual{position:relative;min-height:650px;margin-right:calc((100vw - min(var(--max),calc(100vw - 64px)))/-2)}.hero-canvas{position:absolute;inset:0;overflow:hidden;background:#edf3f1}.hero-main-image{position:absolute;inset:0}.hero-main-image img{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.8) brightness(1.06);transition:transform .9s ease}.hero-canvas:hover .hero-main-image img{transform:scale(1.018)}.hero-canvas::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.03) 34%,rgba(11,52,64,.05) 100%);pointer-events:none}.hero-image-note{position:absolute;left:28px;bottom:28px;z-index:2;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);padding:10px 14px;border-left:2px solid var(--green);font-size:10px;letter-spacing:.08em;color:var(--navy);line-height:1.5}.hero-image-note strong{display:block;font-size:12px;letter-spacing:.03em;margin-bottom:1px}
+.hero-services{background:#fff;border-bottom:1px solid var(--line)}.hero-services-inner{display:grid;grid-template-columns:repeat(6,1fr);align-items:stretch}.hero-service-link{position:relative;padding:18px 18px 17px;border-right:1px solid var(--line);font-size:11px;font-weight:700;line-height:1.45;color:#24383c;transition:.25s}.hero-service-link:first-child{border-left:1px solid var(--line)}.hero-service-link span{display:block;font-size:9px;letter-spacing:.09em;color:#83918f;margin-top:4px;font-weight:500}.hero-service-link::after{content:"";position:absolute;left:18px;right:calc(100% - 18px);bottom:0;height:2px;background:var(--green);transition:.28s}.hero-service-link:hover{background:#f7faf9}.hero-service-link:hover::after{right:18px}
+.service-index{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.service-index .wrap{display:grid;grid-template-columns:repeat(6,1fr)}.service-item{padding:34px 24px 32px;border-right:1px solid var(--line);min-height:150px;transition:.25s}.service-item:first-child{border-left:1px solid var(--line)}.service-item:hover{background:#f0f7f5}.service-num{font-size:34px;font-weight:300;color:var(--green);line-height:1;margin-bottom:16px}.service-item strong{font-size:14px;line-height:1.5;display:block}.service-item small{display:block;margin-top:8px;color:var(--muted);font-size:9px;letter-spacing:.1em}
+.section{padding:110px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px}.section-label{font-size:11px;letter-spacing:.22em;color:var(--green);font-weight:700}.section-title{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:500;font-size:clamp(30px,3vw,44px);line-height:1.55;margin:12px 0 0;color:#14343b}.lead{color:#415154;max-width:760px}
+.news-grid{display:grid;grid-template-columns:320px 1fr;gap:90px}.news-list{border-top:1px solid var(--line)}.news-row{padding:28px 8px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}.news-row h3{font-size:18px;margin:0;color:#17363d}.news-row p{margin:7px 0 0;font-size:14px;color:#47575a}
+.feature{background:var(--navy);color:#fff;overflow:hidden}.feature-grid{display:grid;grid-template-columns:1fr 1.08fr;min-height:560px}.feature-copy{padding:84px 58px 84px max(32px,calc((100vw - var(--max))/2));display:flex;flex-direction:column;justify-content:center}.feature-copy .section-label{color:#78c1ae}.feature-copy h2{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(30px,2.7vw,38px);font-weight:500;line-height:1.5;margin:15px 0 22px;white-space:nowrap}.feature-copy p{font-size:14px;color:#dce9e6;margin:5px 0;max-width:520px}.feature-images{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:36px;background:#123e46;align-content:center}.feature-images figure{margin:0;overflow:hidden;position:relative;background:#fff;aspect-ratio:1.55/1;border:1px solid rgba(255,255,255,.1)}.feature-images img{width:100%;height:100%;object-fit:cover;filter:saturate(.85);transition:.6s}.feature-images figure:hover img{transform:scale(1.025)}
+.services{background:#f5f8f7}.service-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:#fff;border:1px solid var(--line);padding:34px 32px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;transition:.3s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 45px rgba(14,56,60,.08);border-color:#bdd4ce}.card .n{font-size:42px;font-weight:300;color:#88aa9f;line-height:1}.card h3{font-size:20px;margin:22px 0 12px}.card p{font-size:14px;color:#5a696c;margin:0}.card .arr{font-size:24px;color:var(--green);align-self:flex-end}
+.direction-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}.direction-media{position:relative;min-height:520px;background:linear-gradient(145deg,#d9ebe5,#f9fbfa);overflow:hidden}.direction-media img{width:100%;height:520px;object-fit:cover;object-position:center top;mix-blend-mode:multiply;opacity:.96}.direction-copy h2{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:36px;line-height:1.6;font-weight:500;margin:15px 0 28px}.direction-copy p{margin:0 0 10px;font-size:15px}
+.contact{background:linear-gradient(120deg,#e6f1ed,#d5e8e1);padding:90px 0}.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}.contact-title{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:36px;font-weight:500}.form{display:grid;gap:16px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.field input,.field textarea{width:100%;border:1px solid #b9cec8;background:rgba(255,255,255,.75);padding:15px 16px;font:inherit;outline:none}.field textarea{min-height:150px;resize:vertical}.send{justify-self:start;border:0;background:var(--navy);color:#fff;padding:16px 60px;font-weight:700;cursor:pointer}.send:hover{background:var(--green)}
+.footer{background:#0c3138;color:#d9e5e2;padding:54px 0 30px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:60px}.footer strong{display:block;color:#fff;margin-bottom:18px}.footer p,.footer a{font-size:13px}.footer nav{display:grid;gap:8px}.copyright{margin-top:42px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;color:#94aaa6}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s ease}.reveal.show{opacity:1;transform:none}
+@media(max-width:980px){.nav{display:none}.hero-grid,.feature-grid,.direction-grid,.contact-grid{grid-template-columns:1fr}.hero-grid{min-height:auto;gap:0}.hero-copy{padding:78px 0 52px}.hero-visual{min-height:440px;height:440px;margin-right:0}.service-index .wrap{grid-template-columns:repeat(3,1fr)}.news-grid{grid-template-columns:1fr;gap:35px}.service-cards{grid-template-columns:1fr 1fr}.feature-copy{padding:70px 32px}.feature-copy h2{white-space:normal}.feature-images{min-height:0;padding:24px}.direction-media{order:2}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.header-inner{width:calc(100% - 32px)}.header{height:68px}.brand img{width:110px}.hero-copy{padding:62px 0 44px}.hero h1{font-size:34px;line-height:1.5}.hero-actions{align-items:flex-start;gap:16px}.hero-visual{min-height:300px;height:300px}.hero-image-note{left:14px;right:auto;bottom:14px}.hero-services-inner{grid-template-columns:1fr 1fr}.hero-service-link:nth-child(odd){border-left:1px solid var(--line)}.service-index .wrap{grid-template-columns:1fr 1fr}.service-item{padding:25px 16px;min-height:125px}.section{padding:76px 0}.news-row{grid-template-columns:1fr;gap:6px}.service-cards{grid-template-columns:1fr}.feature-grid{min-height:auto}.feature-images{grid-template-columns:1fr 1fr;padding:16px;gap:10px}.direction-media,.direction-media img{min-height:380px;height:380px}.contact-grid{gap:35px}.footer-grid{grid-template-columns:1fr}.section-title,.direction-copy h2,.contact-title{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.reveal{opacity:1;transform:none;transition:none!important}.visual-grid img,.feature-images img,.card{transition:none!important}}
+
+/* CTA / page guidance */
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:34px;min-width:190px;padding:14px 18px;border:1px solid var(--navy);font-size:13px;font-weight:700;letter-spacing:.03em;transition:.25s}.btn::after{content:"→";font-size:19px;font-weight:300}.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:var(--green);border-color:var(--green)}.btn-outline{background:rgba(255,255,255,.72);color:var(--navy)}.btn-outline:hover{background:var(--mint);border-color:var(--green)}
+.service-item .guide{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:10px;font-weight:700;color:var(--green);letter-spacing:.05em}.service-item .guide::after{content:"→";font-size:15px}.service-item:hover .guide{gap:13px}
+.section-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.section-actions .btn{min-width:210px}
+.feature-copy .btn{border-color:rgba(255,255,255,.45);background:#fff;color:var(--navy)}.feature-copy .btn:hover{background:#dceee8;border-color:#dceee8}.feature-copy .btn.btn-ghost{background:transparent;color:#fff}.feature-copy .btn.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.card .card-link{margin-top:26px;display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--green)}.card .card-link::after{content:"→";font-size:18px;font-weight:300}.card:hover .card-link{color:var(--navy)}
+.company-box{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;padding:38px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.subnav-strip{background:#eef5f2;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.subnav-inner{display:grid;grid-template-columns:1.2fr repeat(3,1fr);align-items:stretch}.subnav-lead{padding:28px 24px 28px 0}.subnav-lead strong{display:block;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:20px;font-weight:500;color:#17363d}.subnav-link{padding:26px 24px;border-left:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;transition:.25s}.subnav-link::after{content:"→";font-size:18px;font-weight:300;color:var(--green)}.subnav-link:hover{background:#fff}
+@media(max-width:980px){.subnav-inner{grid-template-columns:1fr 1fr}.subnav-lead{grid-column:1/-1;padding-right:0}.subnav-link:nth-of-type(2){border-left:0}.company-box{grid-template-columns:1fr;align-items:start}}
+@media(max-width:640px){.cta-row,.section-actions{flex-direction:column;align-items:stretch}.btn,.section-actions .btn{width:100%;min-width:0}.subnav-inner{grid-template-columns:1fr}.subnav-link{border-left:0;border-top:1px solid var(--line)}.subnav-lead{padding:22px 0}}
+
+</style>
+</head>
+<body>
+<header class="header">
+<div class="header-inner">
+<a class="brand" href="#top"><img alt="株式会社イータブレット" src="https://e-tablet.jp/application/files/3416/9897/8246/logo3.png"/></a>
+<nav aria-label="メインナビゲーション" class="nav">
+<a href="services.html">サービス</a><a href="#direction">当社の方向性</a><a href="company.html">会社概要</a><a href="#news">お知らせ</a><a class="contact-link" href="contact.html">お問い合わせ</a>
+</nav>
+</div>
+</header>
+<main id="top">
+<section class="hero">
+<div class="wrap hero-grid">
+<div class="hero-copy reveal">
+<p class="eyebrow">株式会社イータブレット</p>
+<h1>多くのコンテンツを生み出し<br/>世の中に広げてゆく</h1>
+<div class="hero-actions">
+<a class="btn btn-primary" href="services.html">サービスを見る</a>
+<a class="hero-sub-link" href="company.html">会社概要を見る</a>
+</div>
+</div>
+<div aria-label="元サイト掲載画像" class="hero-visual reveal">
+<div class="hero-canvas">
+<figure class="hero-main-image"><img alt="動画コンテンツ制作・マーケティング支援" src="https://e-tablet.jp.etablet.well-server.net/application/files/1416/9889/3948/katto_01.png"/></figure>
+<div class="hero-image-note"><strong>MARKETING &amp; CREATIVE</strong>広告運用・動画コンテンツ制作・ホームページ制作</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="service-index" id="services">
+<div class="wrap">
+<a class="service-item" href="advertising.html"><div class="service-num">01</div><strong>広告運用代行</strong><small>Facebook / Instagram / YouTube</small><span class="guide">詳しく見る</span></a>
+<a class="service-item" href="video.html"><div class="service-num">02</div><strong>動画コンテンツ制作</strong><small>YouTube</small><span class="guide">詳しく見る</span></a>
+<a class="service-item" href="web.html"><div class="service-num">03</div><strong>ホームページ制作</strong><small>Web</small><span class="guide">詳しく見る</span></a>
+<a class="service-item" href="consulting.html"><div class="service-num">04</div><strong>web個別コンサル</strong><small>Web</small><span class="guide">詳しく見る</span></a>
+<a class="service-item" href="app.html"><div class="service-num">05</div><strong>販促用アプリ</strong><small>App</small><span class="guide">詳しく見る</span></a>
+<a class="service-item" href="video.html"><div class="service-num">06</div><strong>YouTubeチャンネル プロデュース</strong><small>YouTube</small><span class="guide">詳しく見る</span></a>
+</div>
+</section>
+<section class="section" id="news">
+<div class="wrap news-grid reveal">
+<div>
+<p class="section-label">お知らせ</p>
+<h2 class="section-title">お知らせ</h2>
+</div>
+<div class="news-list">
+<article class="news-row"><h3>集客用アプリ</h3><div><p>新しいサービスを導入しました。</p><p>ブログ感覚でアプリ運営ができて、<br/>格安でアプリが手に入ります。<br/>顧客の囲い込み戦略で売上アップ！</p></div></article>
+<article class="news-row"><h3>就労支援施設A型</h3><div><p>就労支援施設A型でデザインの講師を始めました。</p><p>イラストレーターを使って、超実践型デザイン講習を就労支援施設A型で行なってます。</p></div></article>
+<article class="news-row"><h3>動画コンテンツ作成</h3><div><p>新しいサービスを導入しました。</p><p>youtubeなどの動画や御社の集客・ブランディング構築のための動画撮影を行います。</p></div></article>
+</div>
+</div>
+</section>
+<section class="feature reveal">
+<div class="feature-grid">
+<div class="feature-copy">
+<p class="section-label">サービス一覧</p>
+<h2>プロモーションアプリ</h2>
+<p><strong>ブログ感覚で格安でアプリ運営ができて、<br/>顧客を囲い込み売上アップ！</strong></p>
+<p>集客に特化した３１の機能を標準装備しました。</p>
+<p>無駄な開発がいらないので、格安にアプリを導入できるようになりました。特に中小零細企業の方にオススメです。</p>
+<div class="section-actions"><a class="btn" href="app.html">アプリ開発について詳しく見る</a></div>
+</div>
+<div class="feature-images">
+<figure><img alt="プロモーションアプリ紹介 1" src="https://e-tablet.jp.etablet.well-server.net/application/files/1416/9889/3948/katto_01.png"/></figure>
+<figure><img alt="プロモーションアプリ紹介 2" src="https://e-tablet.jp.etablet.well-server.net/application/files/7516/9889/3949/katto-02.png"/></figure>
+<figure><img alt="プロモーションアプリ紹介 3" src="https://e-tablet.jp.etablet.well-server.net/application/files/5716/9889/3947/katto-03.png"/></figure>
+<figure><img alt="プロモーションアプリ紹介 4" src="https://e-tablet.jp.etablet.well-server.net/application/files/6216/9889/3948/katto-04.png"/></figure>
+</div>
+</div>
+</section>
+<section class="section services">
+<div class="wrap reveal">
+<div class="section-head"><div><p class="section-label">サービス一覧</p><h2 class="section-title">サービス一覧</h2></div></div>
+<div class="service-cards">
+<a class="card" href="advertising.html"><div><span class="n">01</span><h3>広告運用代行</h3><p>Facebook広告やInstagram広告、YouTube広告などの運用代行をしています。</p><span class="card-link">広告運用代行を詳しく見る</span></div></a>
+<a class="card" href="video.html"><div><span class="n">02</span><h3>YouTubeチャンネル プロデュース</h3><p>あなたの集客・ブランディングにとって最適な動画コンテンツの戦略構築・企画立案から撮影・編集まで行います｡2泊3日の集中合宿で撮影するのがメインです。</p><span class="card-link">動画コンテンツ制作を詳しく見る</span></div></a>
+<a class="card" href="web.html"><div><span class="n">03</span><h3>ホームページ制作</h3><p>会員サイト、企業サイト、ランディングページを丁寧なヒアリングからホームページを制作します。また、募集サイトなども制作してます。</p><span class="card-link">ホームページ制作を詳しく見る</span></div></a>
+</div>
+<div class="section-actions"><a class="btn btn-outline" href="consulting.html">web個別コンサルを見る</a></div>
+</div>
+</section>
+<section aria-label="関連ページ" class="subnav-strip reveal">
+<div class="wrap subnav-inner">
+<div class="subnav-lead"><span class="section-label">NEXT CONTENTS</span><strong>目的に合わせて、詳しいページへ。</strong></div>
+<a class="subnav-link" href="services.html">サービス一覧</a>
+<a class="subnav-link" href="company.html">会社概要</a>
+<a class="subnav-link" href="profile.html">代表プロフィール</a>
+</div>
+</section>
+<section class="section" id="direction">
+<div class="wrap direction-grid reveal">
+<div class="direction-media"><img alt="中田祐介" src="https://www.site2.e-tablet.net/application/files/thumbnails/small/8616/9882/4547/Profile.jpg"/></div>
+<div class="direction-copy">
+<p class="section-label">当社の方向性</p>
+<h2>マーケティングの視点から制作を考えて行く様に心がけています。</h2>
+<p>他社では指示通りに作る制作屋さんが多い中、</p>
+<p>弊社ではマーケティングの観点から制作物を提案させて頂きます。</p>
+<p>小規模事業者のマーケティングパートナーとして、</p>
+<p>弊社を近くにおいて頂き、</p>
+<p>相棒としてお付き合いできたらと思います。</p>
+<div class="section-actions"><a class="btn btn-primary" href="company.html">会社概要を見る</a><a class="btn btn-outline" href="profile.html">代表プロフィールを見る</a></div>
+</div>
+</div>
+</section>
+<section class="section" id="company" style="padding-top:0">
+<div class="wrap reveal">
+<div class="section-head"><div><p class="section-label">株式会社イータブレット</p><h2 class="section-title">株式会社イータブレット</h2></div></div>
+<div class="company-box"><div><p>〒145-0064<br/>東京都大田区上池台5-28-15<br/>サンハイム303</p><p>03-6425-9856</p></div><div class="section-actions"><a class="btn btn-primary" href="company.html">会社概要を詳しく見る</a><a class="btn btn-outline" href="profile.html">代表プロフィール</a></div></div>
+</div>
+</section>
+<section class="contact" id="contact">
+<div class="wrap contact-grid reveal">
+<div><p class="section-label">お問い合わせ</p><h2 class="contact-title">お問い合わせ</h2></div>
+<form class="form" onsubmit="event.preventDefault();alert('このページはデザイン確認用です。送信処理は設定されていません。');">
+<div class="field"><label for="company">会社名</label><input id="company" type="text"/></div>
+<div class="field"><label for="name">お名前 Required</label><input id="name" required="" type="text"/></div>
+<div class="field"><label for="email">メールアドレス Required</label><input id="email" required="" type="email"/></div>
+<div class="field"><label for="message">お問い合わせ内容 Required</label><textarea id="message" required=""></textarea></div>
+<button class="send" type="submit">送信</button>
+</form>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="wrap">
+<div class="footer-grid">
+<div><strong>株式会社イータブレット</strong><p>〒145-0064<br/>東京都大田区上池台5-28-15<br/>サンハイム303</p><p>03-6425-9856</p></div>
+<div><strong>Links</strong><nav><a href="company.html">会社概要</a><a href="profile.html">代表プロフィール</a><a href="services.html">サービス一覧</a><a href="app.html">販促用アプリ</a></nav></div>
+<div><strong>サービス</strong><nav><a href="advertising.html">広告運用代行</a><a href="video.html">動画コンテンツ制作</a><a href="web.html">ホームページ制作</a><a href="consulting.html">web個別コンサル</a></nav></div>
+</div>
+<div class="copyright">プライバーポリシー / 特定商取引に基づく表示<br/>Copyright © E-tablet Co., Ltd. All rights reserved.</div>
+</div>
+</footer>
+<script>
+const io=new IntersectionObserver((entries)=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
